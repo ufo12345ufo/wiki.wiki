@@ -4,12 +4,14 @@ Welcome to the wiki wiki!
 
 接口交互:get
 
-地址：http://ip:port/ytt/openapi/qrcode
+地址：http://120.77.44.129/yyt_web/api/erp/getqr
 
-测试地址:暂无
+例子：
+http://120.77.44.129/yyt_web/api/erp/getqr?phone=13810436365&id=1&orgid=1&sign=30907A1695AD3169C3C5CDF15D44B031
 
 接口描述:获取用户二维码
 
+注意：id + phone + orgid 不超过61个字节 ， 需要提供callback地址
 
 
 ##### request入参
@@ -18,6 +20,13 @@ Welcome to the wiki wiki!
 |id         |string     | 客户唯一id|
 |phone      |string     | 客户手机号|
 |orgid      |string     | 公司id    |
-|callback   |string     | 回传地址(回传时会按照给定的地址 + ?id=xx&shop_uid=xx )    |
-|sign       |string     | 按照字段顺序 id+phone+origid连接加密值    |
+|sign       |string     | 按照顺序加密 id+phone+origid连接加密值    |
 ##### 出参（图片信息）
+
+```
+{
+    "status": 1, //状态==1 正常 可以直接使用url ， 否则都不可用
+    "msg": "ok",
+    "url": "https://mp.weixin.qq.com/cgi-bin/showqrcode?ticket=gQEy8TwAAAAAAAAAAS5odHRwOi8vd2VpeGluLnFxLmNvbS9xLzAyYXRHMDhHdzBkcTMxMDAwMDAwN1IAAgQZ019YAwQAAAAA"
+}
+```
