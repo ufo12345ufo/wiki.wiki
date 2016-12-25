@@ -20,7 +20,7 @@ http://120.77.44.129/yyt_web/api/erp/getqr?phone=13810436365&id=1&orgid=1&sign=3
 |id         |string     | 客户唯一id|
 |phone      |string     | 客户手机号|
 |orgid      |string     | 公司id    |
-|sign       |string     | 按照顺序加密 id+phone+origid连接加密值    |
+|sign       |string     | 按照顺序加密 id+phone+origid连接AES加密值    |
 ##### 出参（图片信息）
 
 ```
