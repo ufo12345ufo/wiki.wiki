@@ -45,13 +45,39 @@ http://120.77.44.129/yyt_web/api/erp/getqr?phone=13810436365&id=1&orgid=1&sign=3
 ##### Form入参
 | Parameter | 描述 |例子 |
 |--------|--------|--------|
-|seller         |string     | 商户名称|
-|money          |string     | 订单金额|
-|url		|string     | 订单地址|
+|type           |string     | 类型|
 |uid		|int        | 用户商城id    |
-|orderId	|string     | 订单id    |
-|sign           |string     | 按照顺序加密 seller+money+url+uid连接AES加密值    |
+|data           |json       | 数据明细 根据type|
+|sign           |string     | 按照顺序加密 type+uid+data+sign连接AES加密值    |
+```
+入参数据说明
+type==0 订单确认
+data结构
+{
+    “order”: 订单号,
+    "des": 描述,
+    "url": 地址，
+    "money": 金额
+}
+
+
+
+type==1 订单状态变化通知
+data结构
+{
+    “order”: 订单号,
+    "status_des": 状态描述,
+    "url": 地址，
+    "des": 描述,
+    "date":时间
+}
+
+```
+
+
 ##### 出参（图片信息）
+
+
 
 ```
 {
